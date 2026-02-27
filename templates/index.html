@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+{% block main %}
+    <label class="form-control mx-auto w-auto"><h1>Stocks</h1></label>
+    <p></p>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th class="text-start">Symbol</th>
+                <th class="text-end">Shares</th>
+                <th class="text-end">Price</th>
+                <th class="text-end">TOTAL</th>
+                <th class="text-end">Sall All</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for stock in stocks %}
+            {%if (stock.number>0)%}
+            <tr>
+                <td class="text-start">{{ stock.symbol }}</td>
+                <td class="text-end">{{ stock.number }}</td>
+                <td class="text-end">{{ stock.cash | usd }}</td>
+                <td class="text-end">{{ (stock.number * stock.cash) | usd }}</td>
+                <td class="text-end"><form action="/sell" method="post">
+                    <button class="btn btn-primary" type="submit">Sell all</button>
+                    <input type="hidden" name="symbol" value="{{ stock.symbol }}">
+                    <input type="hidden" name="shares" value="{{ stock.number }}">
+                </form></td>
+            </tr>
+            {%endif%}
+        {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td class="border-0 fw-bold text-end" colspan="3">Cash</td>
+                <td class="border-0 text-end">{{ cash | usd }}</td>
+            </tr>
+            <tr>
+                <td class="border-0 fw-bold text-end" colspan="3">TOTAL</td>
+                <td class="border-0 w-bold text-end">{{ total | usd }}</td>
+            </tr>
+        </tfoot>
+    </table>
+{% endblock %}

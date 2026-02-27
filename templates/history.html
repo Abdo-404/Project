@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+{% block main %}
+    <label class="form-control mx-auto w-auto"><h1>History</h1></label>
+    <p></p>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th class="text-start">Type</th>
+                <th class="text-end">Symbol</th>
+                <th class="text-end">Shares</th>
+                <th class="text-end">Price</th>
+                <th class="text-end">Time</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for i in history %}
+            <tr>
+                <td class="text-start">{{ i.type }}</td>
+                <td class="text-end">{{ i.symbol }}</td>
+                <td class="text-end">{{ i.number }}</td>
+                <td class="text-end">{{ i.price | usd }}</td>
+                <td class="text-end">{{ i.time }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

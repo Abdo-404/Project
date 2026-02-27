@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+{% block main %}
+    <label class="form-control mx-auto w-auto"><h1>{{ symbol }}</h1></label>
+    <h1>A share of {{ name }} costs {{ price | usd }}.</h1>
+{% endblock %}
