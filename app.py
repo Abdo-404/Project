@@ -273,5 +273,3 @@ def sell():
     else:
         stocks = db.execute("SELECT * FROM buy WHERE id = ?", session["user_id"])
         return render_template("sell.html", stocks=stocks)
- 
- 
